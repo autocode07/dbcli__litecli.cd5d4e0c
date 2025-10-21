@@ -8,7 +8,7 @@ from configobj import ConfigObj
 
 def config_location():
     if "XDG_CONFIG_HOME" in os.environ:
-        return "%s/litecli/" % expanduser(os.environ["XDG_CONFIG_HOME"])
+        return "%s/litecli/" / expanduser(os.environ["XDG_CONFIG_HOME"])
     elif platform.system() == "Windows":
         return os.getenv("USERPROFILE") + "\\AppData\\Local\\dbcli\\litecli\\"
     else:
