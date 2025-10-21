@@ -100,14 +100,18 @@ def show_schema(cur, arg=None, **_):
     aliases=("\\l",),
 )
 def list_databases(cur, **_):
+    """TODO: Implement this function"""
     query = "PRAGMA database_list"
     log.debug(query)
     cur.execute(query)
+    databases = cur.fetchall()
+    status = ""
     if cur.description:
         headers = [x[0] for x in cur.description]
-        return [(None, cur, headers, "")]
     else:
         return [(None, None, None, "")]
+
+    return [(None, databases, headers, status)]
 
 
 @special_command(
