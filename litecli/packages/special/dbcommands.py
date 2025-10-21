@@ -161,14 +161,8 @@ def status(cur, **_):
     case_sensitive=True,
 )
 def load_extension(cur, arg, **_):
-    args = shlex.split(arg)
-    if len(args) != 1:
-        raise TypeError(".load accepts exactly one path")
-    path = args[0]
-    conn = cur.connection
-    conn.enable_load_extension(True)
-    conn.load_extension(path)
-    return [(None, None, None, "")]
+    """TODO: Implement this function"""
+    pass
 
 
 @special_command(
